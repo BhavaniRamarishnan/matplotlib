@@ -1,0 +1,11 @@
+{
+  "api_key_used": "demo-key-123",
+  "slideshow": {
+    "title": "Sample Slide Show",
+    "author": "Yours Truly",
+    "first_slide": {
+      "title": "Wake up to WonderWidgets!",
+      "type": "all"
+    }
+  }
+}

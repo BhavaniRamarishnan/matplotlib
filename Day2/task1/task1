@@ -1,0 +1,50 @@
+import csv
+import json
+
+# 1
+names = ["Arun", "Priya", "Rahul", "Divya", "Karthik"]
+
+with open("names.txt", "w", encoding="utf-8") as f:
+    for name in names:
+        f.write(f"{name}\n")
+
+with open("names.txt", "r", encoding="utf-8") as f:
+    for idx, line in enumerate(f, start=1):
+        print(f"{idx}. {line.strip()}")
+
+# 2
+students = [
+    {"name": "Arun", "marks": 55},
+    {"name": "Priya", "marks": 60},
+    {"name": "Rahul", "marks": 72},
+    {"name": "Divya", "marks": 88},
+    {"name": "Karthik", "marks": 49},
+]
+
+with open("students.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["name", "marks"])
+    writer.writeheader()
+    writer.writerows(students)
+
+above_60 = []
+with open("students.csv", "r", encoding="utf-8") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        if int(row["marks"]) > 60:
+            above_60.append(f"{row['name']} {row['marks']}")
+
+print(f"Above 60: {' | '.join(above_60)}")
+
+# 3
+with open("students.json", "w", encoding="utf-8") as f:
+    json.dump(students, f, indent=2)
+
+with open("students.json", "r", encoding="utf-8") as f:
+    loaded_students = json.load(f)
+
+# 4
+try:
+    with open("missing.txt", "r", encoding="utf-8") as f:
+        content = f.read()
+except FileNotFoundError:
+    print("missing.txt -> File not found")    
