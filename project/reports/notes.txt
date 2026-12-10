@@ -1,0 +1,4 @@
+1. Jupyter Notebook is great for interactive exploration and markdown notes.
+2. Notebooks run cell by cell, which can get messy if executed out of order.
+3. Python (.py) files are suited for clean, modular, and reusable scripts.
+4. .py files are easier to debug, test, and track cleanly in Git.
