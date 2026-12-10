@@ -2,7 +2,7 @@ import pandas as pd
 
 # 1. Create employee.csv and load it with pd.read_csv
 
-df = pd.read_csv("Day3/task2/employee.csv")
+df = pd.read_csv("Day3/task2/employee.csv") # AI-Training-week1\task1\employee.csv
 
 #2 head, info, describe
 print("head:\n", df.head())
